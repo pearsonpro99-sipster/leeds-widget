@@ -1,7 +1,8 @@
 // Leeds United men's first team: Home Screen widget for the Scriptable app.
-// Extra large needs iOS 27. On large, the shop is cut first, then headlines.
+// Extra large needs iOS 27. If space is tight, the shop is cut first, then headlines.
+// The shop section only appears when there is a confirmed offer.
 // Scores, fixtures and table come live from ESPN (no key).
-// Tickets, injuries, news and shop come from data.json, updated twice a day.
+// Tickets, injuries, news and shop come from data.json, updated each morning.
 
 const REPO = "pearsonpro99-sipster/leeds-widget"; // public GitHub repo holding data.json
 const DATA_URL = `https://raw.githubusercontent.com/${REPO}/main/data.json`;
@@ -16,6 +17,7 @@ const TZ = "Europe/London";
 const BLUE = new Color("#1D428A");
 const YELLOW = new Color("#FFCD00");
 const WHITE = new Color("#FFFFFF");
+const SOFT = new Color("#4A68A1"); // quieter blue for sources and times
 
 // ---------- UK dates ----------
 function uk(date, opts) {
@@ -54,6 +56,18 @@ async function getJSON(url) {
   const body = await r.loadJSON();
   if (r.response.statusCode !== 200) throw new Error(`HTTP ${r.response.statusCode} ${url}`);
   return body;
+}
+
+// The badge comes from ESPN's feed and is kept on the phone after the first load.
+async function loadBadge(url) {
+  const path = fm.joinPath(fm.cacheDirectory(), "leeds-badge.png");
+  try {
+    if (fm.fileExists(path)) return fm.readImage(path);
+    if (!url) return null;
+    const image = await new Request(url).loadImage();
+    fm.writeImage(path, image);
+    return image;
+  } catch (e) { console.warn("badge: " + e); return null; }
 }
 
 function simplify(e) {
@@ -116,7 +130,11 @@ async function fetchMatches() {
   const groups = table.children || [table];
   const row = groups[0].standings.entries.find(e => e.team.id === TEAM);
   const stat = n => ((row ? row.stats : []).find(s => s.name === n) || {}).displayValue;
-  return { updated: new Date().toISOString(), all, position: stat("rank"), points: stat("points") };
+  const logo = (((row || {}).team || {}).logos || [])[0];
+  return {
+    updated: new Date().toISOString(), all,
+    position: stat("rank"), points: stat("points"), badge: logo ? logo.href : null
+  };
 }
 
 // ---------- Choosing what to show ----------
@@ -162,7 +180,7 @@ function text(parent, value, size, opts = {}) {
   const t = parent.addText(String(value));
   const s = pt(size);
   t.font = opts.bold ? Font.boldSystemFont(s) : opts.medium ? Font.mediumSystemFont(s) : Font.systemFont(s);
-  t.textColor = BLUE;
+  t.textColor = opts.color || BLUE;
   t.lineLimit = opts.lines || 1;
   t.minimumScaleFactor = opts.shrink || 0.8;
   return t;
@@ -194,11 +212,45 @@ function section(w, title, updated, url) {
   bar.backgroundColor = YELLOW;
   bar.cornerRadius = 1;
   head.addSpacer(5);
-  text(head, title.toUpperCase(), 10, { bold: true });
+  text(head, title.toUpperCase(), 11, { bold: true });
   head.addSpacer();
-  text(head, stamp(updated), 8.5);
-  box.addSpacer(2);
+  text(head, stamp(updated), 9, { color: SOFT });
+  box.addSpacer(3);
   return box;
+}
+
+function drawBanner(w, badge, height) {
+  const b = w.addStack();
+  b.layoutHorizontally();
+  b.centerAlignContent();
+  b.backgroundColor = BLUE;
+  b.cornerRadius = 10;
+  b.setPadding(0, 8, 0, 10);
+  b.size = new Size(0, height);
+  if (badge) {
+    const holder = b.addStack();
+    holder.backgroundColor = WHITE;
+    holder.cornerRadius = 7;
+    holder.setPadding(2, 2, 2, 2);
+    const img = holder.addImage(badge);
+    img.imageSize = new Size(height - 14, height - 14);
+    b.addSpacer(9);
+  }
+  const title = b.addText("LEEDS UNITED");
+  title.font = Font.heavySystemFont(height > 40 ? 20 : 17);
+  title.textColor = WHITE;
+  title.lineLimit = 1;
+  title.minimumScaleFactor = 0.7;
+  b.addSpacer();
+  const motto = b.addText("MOT");
+  motto.font = Font.heavySystemFont(height > 40 ? 15 : 13);
+  motto.textColor = YELLOW;
+}
+
+function daysAway(d) {
+  const day = x => Date.parse(ukDay(x).split("/").reverse().join("-"));
+  const n = Math.round((day(d) - day(new Date())) / 864e5);
+  return n === 0 ? "Today" : n === 1 ? "Tomorrow" : `${n} days to go`;
 }
 
 function drawMatch(w, data) {
@@ -211,29 +263,31 @@ function drawMatch(w, data) {
   if (next) {
     const d = new Date(next.date);
     const top = row(box);
-    text(top, next.opponent, 19, { bold: true, shrink: 0.6 });
+    text(top, next.opponent, 23, { bold: true, shrink: 0.6 });
     top.addSpacer(6);
     pill(top, next.home ? "HOME" : "AWAY", 10);
     top.addSpacer();
     if (next.state !== "pre" && next.us != null) {
-      pill(top, next.home ? `${next.us}-${next.them}` : `${next.them}-${next.us}`, 17);
+      pill(top, next.home ? `${next.us}-${next.them}` : `${next.them}-${next.us}`, 19);
+    } else if (next.state === "pre") {
+      text(top, daysAway(d), 12, { bold: true });
     }
     const when = next.state === "in" ? `Live ${next.detail}`
       : next.completed ? "Full time"
       : `${ukDate(d)}, ${next.timeKnown ? ukTime(d) : "time TBC"}`;
-    text(box, `${when} · ${next.competition}`, 12, { medium: true });
+    text(box, `${when} · ${next.competition}`, 13, { medium: true });
   } else {
-    text(box, "No fixture listed", 12);
+    text(box, "No fixture listed", 13);
   }
   box.addSpacer(3);
   const foot = row(box);
   if (last) {
     const l = last.home ? `Leeds ${last.us}-${last.them} ${last.opponent}`
       : `${last.opponent} ${last.them}-${last.us} Leeds`;
-    text(foot, `Last: ${l}`, 11);
+    text(foot, `Last: ${l}`, 12);
   }
   foot.addSpacer();
-  text(foot, `${ordinal(data.position)} · ${data.points || "–"} pts`, 11, { bold: true });
+  pill(foot, `${ordinal(data.position)} · ${data.points || "–"} pts`, 11.5);
 }
 
 function drawTickets(w, tickets) {
@@ -245,23 +299,24 @@ function drawTickets(w, tickets) {
     return;
   }
   const line = row(box);
-  text(line, `${m.opponent} (A)`, 12, { bold: true });
+  text(line, `${m.opponent} (A)`, 13, { bold: true });
   line.addSpacer(6);
-  text(line, ukDate(new Date(m.kickoff)), 11);
+  text(line, shortDate(new Date(m.kickoff)), 12, { color: SOFT });
+  line.addSpacer();
   if (!m.ballot) {
-    text(box, "Not announced", 12, { medium: true });
+    text(line, "Not announced", 12, { medium: true });
     return;
   }
   const o = new Date(m.ballot.opens), c = new Date(m.ballot.closes);
   const sameDay = ukDay(o) === ukDay(c);
   const line2 = row(box);
   if (o <= new Date()) { pill(line2, "OPEN NOW", 10); line2.addSpacer(5); }
-  text(line2, `${ukDate(o)}, ${ukTime(o)} to ${sameDay ? "" : ukDate(c) + " "}${ukTime(c)}`, 12, { bold: true });
+  text(line2, `${ukDate(o)}, ${ukTime(o)} to ${sameDay ? "" : ukDate(c) + " "}${ukTime(c)}`, 13, { bold: true });
 }
 
 const problemOf = p => [...new Set(p.reports.map(r => r.problem))].join(" / ");
 // Rows used by one player: name line, plus one line per source.
-const playerHeight = p => (15 + 11 * p.reports.length + 2) * k;
+const playerHeight = p => (16 + 12 * p.reports.length + 4) * k;
 
 function drawInjuries(w, injuries, max) {
   const box = section(w, "Injuries and suspensions", injuries && injuries.updated);
@@ -272,39 +327,38 @@ function drawInjuries(w, injuries, max) {
     item.layoutVertically();
     if (p.reports[0].url) item.url = p.reports[0].url;
     const top = row(item);
-    text(top, p.name, 11.5, { bold: true });
-    top.addSpacer(5);
-    text(top, problemOf(p), 11);
+    text(top, p.name, 13, { bold: true });
+    top.addSpacer(6);
+    text(top, problemOf(p), 12);
     for (const r of p.reports) {
       const line = row(item);
-      text(line, r.return || "No date given", 9.5, { bold: true });
-      line.addSpacer(4);
-      text(line, `${r.source}, ${r.date ? shortDate(new Date(r.date)) : "undated"}`, 9);
+      text(line, r.return || "No date given", 10.5, { bold: true });
+      line.addSpacer();
+      text(line, `${r.source}, ${r.date ? shortDate(new Date(r.date)) : "undated"}`, 9.5, { color: SOFT });
     }
-    box.addSpacer(2);
+    box.addSpacer(4);
   });
   const more = injuries.players.length - max;
   if (more > 0) text(box, `+${more} more`, 9.5);
 }
 
-function drawNews(w, news, count, lines) {
+function drawNews(w, news, count, twoLine) {
   const box = section(w, "News", news.updated);
-  news.items.slice(0, count).forEach(n => {
+  news.items.slice(0, count).forEach((n, i) => {
     const item = box.addStack();
     item.layoutVertically();
     item.url = n.url;
-    text(item, n.title, 11, { medium: true, lines });
-    text(item, `${n.source}, ${shortDate(new Date(n.date))}`, 9);
-    box.addSpacer(2);
+    text(item, n.title, 12.5, { medium: true, lines: i < twoLine ? 2 : 1 });
+    text(item, `${n.source}, ${shortDate(new Date(n.date))}`, 9.5, { color: SOFT });
+    box.addSpacer(3);
   });
 }
 
 function drawShop(w, shop) {
   const o = shop.offer;
   const box = section(w, "Club shop", shop.updated, (o && o.url) || SHOP);
-  if (!o) { text(box, "No offer confirmed. Tap to check the shop.", 11); return; }
-  text(box, [o.price, o.text].filter(Boolean).join(" "), 11, { medium: true });
-  text(box, `Code ${o.code || "not needed"} · ${o.ends ? "Ends " + shortDate(new Date(o.ends)) : "No end date shown"}`, 9);
+  text(box, [o.price, o.text].filter(Boolean).join(" "), 12, { medium: true });
+  text(box, `Code ${o.code || "not needed"} · ${o.ends ? "Ends " + shortDate(new Date(o.ends)) : "No end date shown"}`, 10);
 }
 
 // ---------- Fitting it all in: shop goes first, then headlines ----------
@@ -312,22 +366,24 @@ function plan(space, data) {
   const GAP = 8;
   const players = ((data || {}).injuries || {}).players || [];
   const headlines = (((data || {}).news || {}).items || []).slice(0, 3).length;
-  const head = 16;
-  const fixed = (72 + 48) * k + GAP;
+  const head = 17;
+  const ballot = pickBallot((data || {}).tickets);
+  const fixed = (82 + (ballot && ballot.ballot ? 52 : 35)) * k + 2 * GAP; // match, tickets
   const injuriesHeight = n => GAP + head * k
     + (n ? players.slice(0, n).reduce((s, p) => s + playerHeight(p), 0) : 14 * k)
     + (n < players.length ? 12 * k : 0);
   let shown = players.length;
   while (shown > 1 && fixed + injuriesHeight(shown) > space) shown--;
   let left = space - fixed - injuriesHeight(shown);
-  const newsHeight = n => GAP + (head + 27 * n) * k;
-  const shopHeight = GAP + (head + 27) * k;
+  const newsHeight = n => GAP + (head + 31 * n) * k;
+  const shopHeight = GAP + (head + 28) * k;
   let news = headlines;
-  const shop = !!(data && data.shop) && left >= newsHeight(news) + shopHeight;
+  const hasOffer = !!(((data || {}).shop || {}).offer);
+  const shop = hasOffer && left >= newsHeight(news) + shopHeight;
   while (news > 0 && newsHeight(news) > left) news--;
   if (shop) left -= shopHeight;
   left -= news ? newsHeight(news) : 0;
-  return { players: shown, news, shop, left, full: shown === players.length && news === headlines && shop };
+  return { players: shown, news, shop, left, full: shown === players.length && news === headlines && shop === hasOffer };
 }
 
 async function build(family) {
@@ -335,25 +391,29 @@ async function build(family) {
     load("matches", fetchMatches),
     load("daily", () => getJSON(DATA_URL))
   ]);
+  const badge = await loadBadge(match && match.badge);
   const w = new ListWidget();
   w.backgroundColor = WHITE;
-  w.setPadding(12, 14, 12, 14);
+  w.setPadding(10, 12, 10, 12);
 
   // Use the biggest text that still fits everything.
-  const space = widgetHeight(family) - 24;
+  const banner = family === "large" ? 32 : 44;
+  const space = widgetHeight(family) - 20 - banner;
   let p;
-  for (const scale of [1.2, 1.15, 1.1, 1.05, 1]) {
+  for (const scale of [1.15, 1.1, 1.05, 1, 0.95, 0.9]) {
     k = scale;
     p = plan(space, data);
     if (p.full) break;
   }
 
+  drawBanner(w, badge, banner);
+  w.addSpacer();
   drawMatch(w, match);
   w.addSpacer();
   drawTickets(w, data && data.tickets);
   w.addSpacer();
   drawInjuries(w, data && data.injuries, p.players);
-  if (p.news) { w.addSpacer(); drawNews(w, data.news, p.news, p.left >= p.news * 14 * k ? 2 : 1); }
+  if (p.news) { w.addSpacer(); drawNews(w, data.news, p.news, Math.floor(p.left / (15 * k))); }
   if (p.shop) { w.addSpacer(); drawShop(w, data.shop); }
 
   // iOS treats this as a request, not a promise.
