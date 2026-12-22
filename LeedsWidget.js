@@ -1,8 +1,7 @@
 // Leeds United men's first team: Home Screen widget for the Scriptable app.
-// Extra large needs iOS 27. If space is tight, the shop is cut first, then headlines.
-// The shop section only appears when there is a confirmed offer.
+// Extra large needs iOS 27; large works on earlier versions.
 // Scores, fixtures and table come live from ESPN (no key).
-// Tickets, injuries, news and shop come from data.json, updated each morning.
+// Tickets, injuries and transfer rumours come from data.json, updated each morning.
 
 const REPO = "pearsonpro99-sipster/leeds-widget"; // public GitHub repo holding data.json
 const DATA_URL = `https://raw.githubusercontent.com/${REPO}/main/data.json`;
@@ -11,7 +10,6 @@ const TEAM = "357";
 const ESPN = "https://site.api.espn.com/apis";
 const SCHEDULE = `${ESPN}/site/v2/sports/soccer/all/teams/${TEAM}/schedule`;
 const TICKET_LIST = "https://www.leedsunited.com/en/news/listing/ticketing";
-const SHOP = "https://shop.leedsunited.com/en/";
 const TZ = "Europe/London";
 
 const BLUE = new Color("#1D428A");
@@ -140,15 +138,12 @@ async function fetchMatches() {
 // ---------- Choosing what to show ----------
 const OFF = /POSTPONED|CANCELED|CANCELLED|ABANDONED/;
 
-function pickMatches(data) {
+function pickNext(data) {
   const now = new Date();
+  const on = m => !OFF.test(m.status);
   const isToday = m => ukDay(new Date(m.date)) === ukDay(now);
-  const played = data.all.filter(m => m.completed && !OFF.test(m.status));
-  const next = data.all.find(m => isToday(m) && !OFF.test(m.status))
-    || data.all.find(m => !m.completed && !OFF.test(m.status)
-        && new Date(m.date) > new Date(now - 4 * 3600e3));
-  const last = played.filter(m => !next || m.id !== next.id).pop();
-  return { next, last };
+  return data.all.find(m => isToday(m) && on(m))
+    || data.all.find(m => !m.completed && on(m) && new Date(m.date) > new Date(now - 4 * 3600e3));
 }
 
 // First away match whose Season Ticket Holder ballot has not closed.
@@ -219,7 +214,7 @@ function section(w, title, updated, url) {
   return box;
 }
 
-function drawBanner(w, badge, height) {
+function drawBanner(w, badge, match, height) {
   const b = w.addStack();
   b.layoutHorizontally();
   b.centerAlignContent();
@@ -237,14 +232,17 @@ function drawBanner(w, badge, height) {
     b.addSpacer(9);
   }
   const title = b.addText("LEEDS UNITED");
-  title.font = Font.heavySystemFont(height > 40 ? 20 : 17);
+  title.font = Font.heavySystemFont(height > 40 ? 18 : 16);
   title.textColor = WHITE;
   title.lineLimit = 1;
   title.minimumScaleFactor = 0.7;
   b.addSpacer();
-  const motto = b.addText("MOT");
-  motto.font = Font.heavySystemFont(height > 40 ? 15 : 13);
-  motto.textColor = YELLOW;
+  if (match && match.position) {
+    const place = b.addText(`${ordinal(match.position)} · ${match.points || "–"} pts`);
+    place.font = Font.heavySystemFont(height > 40 ? 16 : 14);
+    place.textColor = YELLOW;
+    place.lineLimit = 1;
+  }
 }
 
 function daysAway(d) {
@@ -258,7 +256,7 @@ function drawMatch(w, data) {
     text(section(w, "Next match", null), "Couldn't load scores. Will try again.", 11);
     return;
   }
-  const { next, last } = pickMatches(data);
+  const next = pickNext(data);
   const box = section(w, "Next match", data.updated, next && next.url);
   if (next) {
     const d = new Date(next.date);
@@ -279,15 +277,6 @@ function drawMatch(w, data) {
   } else {
     text(box, "No fixture listed", 13);
   }
-  box.addSpacer(3);
-  const foot = row(box);
-  if (last) {
-    const l = last.home ? `Leeds ${last.us}-${last.them} ${last.opponent}`
-      : `${last.opponent} ${last.them}-${last.us} Leeds`;
-    text(foot, `Last: ${l}`, 12);
-  }
-  foot.addSpacer();
-  pill(foot, `${ordinal(data.position)} · ${data.points || "–"} pts`, 11.5);
 }
 
 function drawTickets(w, tickets) {
@@ -315,14 +304,24 @@ function drawTickets(w, tickets) {
 }
 
 const problemOf = p => [...new Set(p.reports.map(r => r.problem))].join(" / ");
+const isBanned = p => /suspen|ban/i.test(p.reports[0].problem);
+const credit = r => `${r.source}, ${r.date ? shortDate(new Date(r.date)) : "undated"}`;
 // Rows used by one player: name line, plus one line per source.
-const playerHeight = p => (16 + 12 * p.reports.length + 4) * k;
+const playerHeight = p => (16 + 13 * p.reports.length + 4) * k;
 
-function drawInjuries(w, injuries, max) {
+// Top 3 injured players, then one line for anyone banned.
+function squad(data) {
+  const all = ((data || {}).injuries || {}).players || [];
+  return { injured: all.filter(p => !isBanned(p)).slice(0, 3), banned: all.filter(isBanned) };
+}
+
+function drawInjuries(w, data, max) {
+  const injuries = data && data.injuries;
   const box = section(w, "Injuries and suspensions", injuries && injuries.updated);
-  if (!injuries) { text(box, "Waiting for first update", 11); return; }
-  if (!injuries.players.length) { text(box, "None reported", 11); return; }
-  injuries.players.slice(0, max).forEach(p => {
+  if (!injuries) { text(box, "Waiting for first update", 12); return; }
+  const { injured, banned } = squad(data);
+  if (!injured.length && !banned.length) { text(box, "None reported", 12); return; }
+  injured.slice(0, max).forEach(p => {
     const item = box.addStack();
     item.layoutVertically();
     if (p.reports[0].url) item.url = p.reports[0].url;
@@ -332,58 +331,54 @@ function drawInjuries(w, injuries, max) {
     text(top, problemOf(p), 12);
     for (const r of p.reports) {
       const line = row(item);
-      text(line, r.return || "No date given", 10.5, { bold: true });
+      text(line, r.return || "No date given", 11, { bold: true });
       line.addSpacer();
-      text(line, `${r.source}, ${r.date ? shortDate(new Date(r.date)) : "undated"}`, 9.5, { color: SOFT });
+      text(line, credit(r), 9.5, { color: SOFT });
     }
     box.addSpacer(4);
   });
-  const more = injuries.players.length - max;
-  if (more > 0) text(box, `+${more} more`, 9.5);
-}
-
-function drawNews(w, news, count, twoLine) {
-  const box = section(w, "News", news.updated);
-  news.items.slice(0, count).forEach((n, i) => {
-    const item = box.addStack();
-    item.layoutVertically();
-    item.url = n.url;
-    text(item, n.title, 12.5, { medium: true, lines: i < twoLine ? 2 : 1 });
-    text(item, `${n.source}, ${shortDate(new Date(n.date))}`, 9.5, { color: SOFT });
-    box.addSpacer(3);
+  banned.forEach(p => {
+    const r = p.reports[0];
+    const line = row(box, r.url);
+    text(line, `Banned: ${p.name.split(" ").pop()}, ${(r.return || "no date given").replace(/^Back/, "back")}`, 11, { bold: true });
+    line.addSpacer();
+    text(line, credit(r), 9.5, { color: SOFT });
   });
 }
 
-function drawShop(w, shop) {
-  const o = shop.offer;
-  const box = section(w, "Club shop", shop.updated, (o && o.url) || SHOP);
-  text(box, [o.price, o.text].filter(Boolean).join(" "), 12, { medium: true });
-  text(box, `Code ${o.code || "not needed"} · ${o.ends ? "Ends " + shortDate(new Date(o.ends)) : "No end date shown"}`, 10);
+function drawTransfers(w, transfers, lines) {
+  const box = section(w, "Transfer rumours", transfers && transfers.updated);
+  if (!transfers) { text(box, "Waiting for first update", 12); return; }
+  [["IN", transfers.in], ["OUT", transfers.out]].forEach(([label, t], i) => {
+    if (i) box.addSpacer(5);
+    const item = box.addStack();
+    item.layoutVertically();
+    if (t && t.url) item.url = t.url;
+    const top = row(item);
+    pill(top, label, 10);
+    top.addSpacer(6);
+    if (!t) { text(top, "No recent rumour found", 12); return; }
+    text(top, t.player, 13, { bold: true });
+    top.addSpacer();
+    text(top, credit(t), 9.5, { color: SOFT });
+    text(item, t.story, 12, { lines });
+  });
 }
 
-// ---------- Fitting it all in: shop goes first, then headlines ----------
-function plan(space, data) {
-  const GAP = 8;
-  const players = ((data || {}).injuries || {}).players || [];
-  const headlines = (((data || {}).news || {}).items || []).slice(0, 3).length;
-  const head = 17;
+// ---------- Fitting it all in ----------
+function plan(space, data, lines) {
+  const GAP = 4, head = 17;
+  const { injured, banned } = squad(data);
   const ballot = pickBallot((data || {}).tickets);
-  const fixed = (82 + (ballot && ballot.ballot ? 52 : 35)) * k + 2 * GAP; // match, tickets
-  const injuriesHeight = n => GAP + head * k
-    + (n ? players.slice(0, n).reduce((s, p) => s + playerHeight(p), 0) : 14 * k)
-    + (n < players.length ? 12 * k : 0);
-  let shown = players.length;
-  while (shown > 1 && fixed + injuriesHeight(shown) > space) shown--;
-  let left = space - fixed - injuriesHeight(shown);
-  const newsHeight = n => GAP + (head + 31 * n) * k;
-  const shopHeight = GAP + (head + 28) * k;
-  let news = headlines;
-  const hasOffer = !!(((data || {}).shop || {}).offer);
-  const shop = hasOffer && left >= newsHeight(news) + shopHeight;
-  while (news > 0 && newsHeight(news) > left) news--;
-  if (shop) left -= shopHeight;
-  left -= news ? newsHeight(news) : 0;
-  return { players: shown, news, shop, left, full: shown === players.length && news === headlines && shop === hasOffer };
+  const fixed = GAP * 4 + (66                         // match
+    + (ballot && ballot.ballot ? 52 : 35)             // tickets
+    + head + 14 * banned.length                       // injuries heading, bans
+    + head + 5 + 2 * (18 + 15 * lines)) * k;          // transfer rumours
+  const height = n => fixed + injured.slice(0, n).reduce((s, p) => s + playerHeight(p), 0);
+  let shown = injured.length;
+  const full = height(shown) <= space;
+  while (shown > 1 && height(shown) > space) shown--;
+  return { players: shown, lines, full };
 }
 
 async function build(family) {
@@ -399,25 +394,27 @@ async function build(family) {
   // Use the biggest text that still fits everything.
   const banner = family === "large" ? 32 : 44;
   const space = widgetHeight(family) - 20 - banner;
+  // Prefer two-line stories; drop to one line before the text gets small.
   let p;
-  for (const scale of [1.15, 1.1, 1.05, 1, 0.95, 0.9]) {
+  for (const [scale, lines] of [[1.1, 2], [1.05, 2], [1, 2],
+    [0.95, 2], [1, 1], [0.95, 1], [0.9, 1], [0.85, 1], [0.82, 1]]) {
     k = scale;
-    p = plan(space, data);
+    p = plan(space, data, lines);
     if (p.full) break;
   }
 
-  drawBanner(w, badge, banner);
+  drawBanner(w, badge, match, banner);
   w.addSpacer();
   drawMatch(w, match);
   w.addSpacer();
   drawTickets(w, data && data.tickets);
   w.addSpacer();
-  drawInjuries(w, data && data.injuries, p.players);
-  if (p.news) { w.addSpacer(); drawNews(w, data.news, p.news, Math.floor(p.left / (15 * k))); }
-  if (p.shop) { w.addSpacer(); drawShop(w, data.shop); }
+  drawInjuries(w, data, p.players);
+  w.addSpacer();
+  drawTransfers(w, data && data.transfers, p.lines);
 
   // iOS treats this as a request, not a promise.
-  const next = match && pickMatches(match).next;
+  const next = match && pickNext(match);
   const mins = next ? (new Date(next.date) - new Date()) / 60e3 : 999;
   const liveSoon = next && !next.completed && mins < 15 && mins > -180;
   w.refreshAfterDate = new Date(Date.now() + (liveSoon ? 5 : 30) * 60e3);

@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "tickets": {
     "updated": "2026-12-22T12:20Z",
     "matches": [
@@ -84,31 +84,21 @@
       }
     ]
   },
-  "news": {
-    "updated": "2026-12-22T12:20Z",
-    "items": [
-      {
-        "title": "Daniel Farke hints at line-up changes during Leeds United's hectic festive schedule",
-        "source": "leedsunited.com",
-        "date": "2026-12-21",
-        "url": "https://www.leedsunited.com/en/news/daniel-farke-hints-at-line-up-changes-during-leeds-uniteds-hectic-festive-schedule"
-      },
-      {
-        "title": "The Premier League table, going to war and bromance - another proper James Trafford interview",
-        "source": "leedsunited.com",
-        "date": "2026-12-21",
-        "url": "https://www.leedsunited.com/en/news/the-premier-league-table-going-to-war-and-bromance-another-proper-james-trafford-interview"
-      },
-      {
-        "title": "Calvert-Lewin claims Hisense Player of the Match with 49% of vote",
-        "source": "leedsunited.com",
-        "date": "2026-12-20",
-        "url": "https://www.leedsunited.com/en/news/calvert-lewin-claims-hisense-player-of-the-match-with-49-of-vote"
-      }
-    ]
-  },
-  "shop": {
-    "updated": "2026-12-22T12:20Z",
-    "offer": null
+  "transfers": {
+    "updated": "2026-12-22T12:52Z",
+    "in": {
+      "player": "Kandet Diawara",
+      "story": "Troyes may accept a cut-price January offer for the winger.",
+      "source": "The Hard Tackle",
+      "date": "2026-12-14",
+      "url": "https://thehardtackle.com/transfer-news/2026/12/14/troyes-increasingly-likely-to-sell-kandet-diawara-for-cut-price-fee-in-january/"
+    },
+    "out": {
+      "player": "Tarik Muharemovic",
+      "story": "Barcelona keen, but Leeds won't entertain January offers.",
+      "source": "TEAMtalk",
+      "date": null,
+      "url": "https://www.teamtalk.com/leeds-united/tarik-muharemovic-barcelona-belief-grows-49ers-cast-iron-transfer-stance-exclusive"
+    }
   }
 }
