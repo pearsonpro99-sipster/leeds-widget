@@ -1,24 +1,69 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-22T12:20Z",
+    "updated": "2026-12-24T07:37Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
         "kickoff": "2027-01-17T16:30Z",
-        "ballot": null,
-        "url": null
+        "ballot": {
+          "opens": "2027-01-01T10:00Z",
+          "closes": "2027-01-01T23:59Z"
+        },
+        "url": "https://www.leedsunited.com/en/news/ticket-information-for-trip-to-tottenham-hotspur"
       },
       {
         "opponent": "Coventry City",
         "kickoff": "2027-01-31T14:00Z",
         "ballot": null,
         "url": null
+      },
+      {
+        "opponent": "Everton",
+        "kickoff": "2027-02-10T19:30Z",
+        "ballot": null,
+        "url": null
+      },
+      {
+        "opponent": "Fulham",
+        "kickoff": "2027-02-26T20:00Z",
+        "ballot": null,
+        "url": null
+      },
+      {
+        "opponent": "Newcastle United",
+        "kickoff": "2027-03-20T15:00Z",
+        "ballot": null,
+        "url": null
+      },
+      {
+        "opponent": "Brentford",
+        "kickoff": "2027-04-17T14:00Z",
+        "ballot": null,
+        "url": null
+      },
+      {
+        "opponent": "Ipswich Town",
+        "kickoff": "2027-05-01T14:00Z",
+        "ballot": null,
+        "url": null
+      },
+      {
+        "opponent": "Manchester United",
+        "kickoff": "2027-05-15T14:00Z",
+        "ballot": null,
+        "url": null
+      },
+      {
+        "opponent": "Crystal Palace",
+        "kickoff": "2027-05-30T15:00Z",
+        "ballot": null,
+        "url": null
       }
     ]
   },
   "injuries": {
-    "updated": "2026-12-22T12:20Z",
+    "updated": "2026-12-24T07:37Z",
     "players": [
       {
         "name": "Ethan Ampadu",
@@ -37,10 +82,10 @@
         "reports": [
           {
             "problem": "adductor",
-            "return": "About 3 weeks from 11 Dec",
+            "return": "Training, may make Villa squad",
             "source": "leedsunited.com",
-            "date": "2026-12-11",
-            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-injury-update-ahead-of-liverpool-with-attackers-out-and-surgery-required"
+            "date": "2026-12-23",
+            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
           },
           {
             "problem": "thigh",
@@ -48,6 +93,42 @@
             "source": "The False 9 (FPL)",
             "date": "2026-12-22",
             "url": "https://thefalse9.com/2026/12/leeds-news-today-22-december-2026.html"
+          }
+        ]
+      },
+      {
+        "name": "Gabriel Gudmundsson",
+        "reports": [
+          {
+            "problem": "adductor",
+            "return": "Very doubtful for Villa",
+            "source": "leedsunited.com",
+            "date": "2026-12-23",
+            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
+          }
+        ]
+      },
+      {
+        "name": "Anton Stach",
+        "reports": [
+          {
+            "problem": "ribs",
+            "return": "Very doubtful for Villa",
+            "source": "leedsunited.com",
+            "date": "2026-12-23",
+            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
+          }
+        ]
+      },
+      {
+        "name": "Jean-Mattéo Bahoya",
+        "reports": [
+          {
+            "problem": "groin",
+            "return": "Hoped to be fit for Villa",
+            "source": "leedsunited.com",
+            "date": "2026-12-23",
+            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
           }
         ]
       },
@@ -85,7 +166,7 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-22T12:52Z",
+    "updated": "2026-12-24T07:37Z",
     "in": {
       "player": "Kandet Diawara",
       "story": "Troyes may accept a cut-price January offer for the winger.",
@@ -94,11 +175,11 @@
       "url": "https://thehardtackle.com/transfer-news/2026/12/14/troyes-increasingly-likely-to-sell-kandet-diawara-for-cut-price-fee-in-january/"
     },
     "out": {
-      "player": "Tarik Muharemovic",
-      "story": "Barcelona keen, but Leeds won't entertain January offers.",
+      "player": "Dan James",
+      "story": "Stuttgart linked, but Leeds want to keep him this season.",
       "source": "TEAMtalk",
-      "date": null,
-      "url": "https://www.teamtalk.com/leeds-united/tarik-muharemovic-barcelona-belief-grows-49ers-cast-iron-transfer-stance-exclusive"
+      "date": "2026-12-22",
+      "url": "https://www.teamtalk.com/leeds-united/leeds-united-make-final-decision-on-dan-james-future-as-shock-bundesliga-interest-emerges"
     }
   }
 }
