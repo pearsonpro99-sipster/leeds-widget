@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-24T07:37Z",
+    "updated": "2026-12-25T07:36Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
@@ -63,7 +63,7 @@
     ]
   },
   "injuries": {
-    "updated": "2026-12-24T07:37Z",
+    "updated": "2026-12-25T07:36Z",
     "players": [
       {
         "name": "Ethan Ampadu",
@@ -166,13 +166,13 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-24T07:37Z",
+    "updated": "2026-12-25T07:36Z",
     "in": {
-      "player": "Kandet Diawara",
-      "story": "Troyes may accept a cut-price January offer for the winger.",
-      "source": "The Hard Tackle",
-      "date": "2026-12-14",
-      "url": "https://thehardtackle.com/transfer-news/2026/12/14/troyes-increasingly-likely-to-sell-kandet-diawara-for-cut-price-fee-in-january/"
+      "player": "Bilal El Khannouss",
+      "story": "Linked, and may be available for about £33m in January.",
+      "source": "GiveMeSport",
+      "date": "2026-12-23",
+      "url": "https://givemesport.com/leeds-ready-to-sign-el-khannouss-best-attacker-calvert-lewin"
     },
     "out": {
       "player": "Dan James",
