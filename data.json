@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-25T07:36Z",
+    "updated": "2026-12-26T07:36Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
@@ -63,7 +63,7 @@
     ]
   },
   "injuries": {
-    "updated": "2026-12-25T07:36Z",
+    "updated": "2026-12-26T07:36Z",
     "players": [
       {
         "name": "Ethan Ampadu",
@@ -166,7 +166,7 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-25T07:36Z",
+    "updated": "2026-12-26T07:36Z",
     "in": {
       "player": "Bilal El Khannouss",
       "story": "Linked, and may be available for about £33m in January.",
