@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-26T07:36Z",
+    "updated": "2026-12-27T07:37Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
@@ -63,48 +63,24 @@
     ]
   },
   "injuries": {
-    "updated": "2026-12-26T07:36Z",
+    "updated": "2026-12-27T07:37Z",
     "players": [
-      {
-        "name": "Ethan Ampadu",
-        "reports": [
-          {
-            "problem": "suspended",
-            "return": "Back 29 Dec",
-            "source": "The False 9 (FPL)",
-            "date": "2026-12-22",
-            "url": "https://thefalse9.com/2026/12/leeds-news-today-22-december-2026.html"
-          }
-        ]
-      },
-      {
-        "name": "Noah Okafor",
-        "reports": [
-          {
-            "problem": "adductor",
-            "return": "Training, may make Villa squad",
-            "source": "leedsunited.com",
-            "date": "2026-12-23",
-            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
-          },
-          {
-            "problem": "thigh",
-            "return": "1 Jan",
-            "source": "The False 9 (FPL)",
-            "date": "2026-12-22",
-            "url": "https://thefalse9.com/2026/12/leeds-news-today-22-december-2026.html"
-          }
-        ]
-      },
       {
         "name": "Gabriel Gudmundsson",
         "reports": [
           {
             "problem": "adductor",
-            "return": "Very doubtful for Villa",
+            "return": "Missed Villa, no date given",
             "source": "leedsunited.com",
-            "date": "2026-12-23",
-            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
+            "date": "2026-12-26",
+            "url": "https://www.leedsunited.com/en/news/daniel-farke-reacts-to-ilia-gruev-own-goal-melvin-bard-challenge-and-defeat-at-villa"
+          },
+          {
+            "problem": "groin",
+            "return": "50% chance of playing",
+            "source": "The False 9 (FPL)",
+            "date": "2026-12-27",
+            "url": "https://thefalse9.com/2026/12/leeds-news-today-27-december-2026.html"
           }
         ]
       },
@@ -113,22 +89,17 @@
         "reports": [
           {
             "problem": "ribs",
-            "return": "Very doubtful for Villa",
+            "return": "Missed Villa, no date given",
             "source": "leedsunited.com",
-            "date": "2026-12-23",
-            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
-          }
-        ]
-      },
-      {
-        "name": "Jean-Mattéo Bahoya",
-        "reports": [
+            "date": "2026-12-26",
+            "url": "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-lose-festive-fixture-at-aston-villa"
+          },
           {
-            "problem": "groin",
-            "return": "Hoped to be fit for Villa",
-            "source": "leedsunited.com",
-            "date": "2026-12-23",
-            "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
+            "problem": "knock",
+            "return": "50% chance of playing",
+            "source": "The False 9 (FPL)",
+            "date": "2026-12-27",
+            "url": "https://thefalse9.com/2026/12/leeds-news-today-27-december-2026.html"
           }
         ]
       },
@@ -166,7 +137,7 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-26T07:36Z",
+    "updated": "2026-12-27T07:37Z",
     "in": {
       "player": "Bilal El Khannouss",
       "story": "Linked, and may be available for about £33m in January.",
