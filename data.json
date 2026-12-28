@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-27T07:37Z",
+    "updated": "2026-12-28T07:37Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
@@ -63,7 +63,7 @@
     ]
   },
   "injuries": {
-    "updated": "2026-12-27T07:37Z",
+    "updated": "2026-12-28T07:37Z",
     "players": [
       {
         "name": "Gabriel Gudmundsson",
@@ -137,7 +137,7 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-27T07:37Z",
+    "updated": "2026-12-28T07:37Z",
     "in": {
       "player": "Bilal El Khannouss",
       "story": "Linked, and may be available for about £33m in January.",
