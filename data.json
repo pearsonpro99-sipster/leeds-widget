@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-28T07:37Z",
+    "updated": "2026-12-29T07:37Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
@@ -63,24 +63,17 @@
     ]
   },
   "injuries": {
-    "updated": "2026-12-28T07:37Z",
+    "updated": "2026-12-29T07:37Z",
     "players": [
       {
         "name": "Gabriel Gudmundsson",
         "reports": [
           {
             "problem": "adductor",
-            "return": "Missed Villa, no date given",
+            "return": "Late call for Hull, 29 Dec",
             "source": "leedsunited.com",
-            "date": "2026-12-26",
-            "url": "https://www.leedsunited.com/en/news/daniel-farke-reacts-to-ilia-gruev-own-goal-melvin-bard-challenge-and-defeat-at-villa"
-          },
-          {
-            "problem": "groin",
-            "return": "50% chance of playing",
-            "source": "The False 9 (FPL)",
-            "date": "2026-12-27",
-            "url": "https://thefalse9.com/2026/12/leeds-news-today-27-december-2026.html"
+            "date": "2026-12-28",
+            "url": "https://www.leedsunited.com/en/news/farke-gives-updates-on-ampadu-okafor-and-gudmundsson-ahead-of-hull-trip"
           }
         ]
       },
@@ -89,17 +82,10 @@
         "reports": [
           {
             "problem": "ribs",
-            "return": "Missed Villa, no date given",
+            "return": "Late call for Hull, 29 Dec",
             "source": "leedsunited.com",
-            "date": "2026-12-26",
-            "url": "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-lose-festive-fixture-at-aston-villa"
-          },
-          {
-            "problem": "knock",
-            "return": "50% chance of playing",
-            "source": "The False 9 (FPL)",
-            "date": "2026-12-27",
-            "url": "https://thefalse9.com/2026/12/leeds-news-today-27-december-2026.html"
+            "date": "2026-12-28",
+            "url": "https://www.leedsunited.com/en/news/farke-gives-updates-on-ampadu-okafor-and-gudmundsson-ahead-of-hull-trip"
           }
         ]
       },
@@ -137,20 +123,20 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-28T07:37Z",
+    "updated": "2026-12-29T07:37Z",
     "in": {
-      "player": "Bilal El Khannouss",
-      "story": "Linked, and may be available for about £33m in January.",
-      "source": "GiveMeSport",
-      "date": "2026-12-23",
-      "url": "https://givemesport.com/leeds-ready-to-sign-el-khannouss-best-attacker-calvert-lewin"
+      "player": "Louis Page",
+      "story": "Leeds may move for the 18-year-old Leicester midfielder.",
+      "source": "Sports Mole",
+      "date": "2026-12-27",
+      "url": "https://www.sportsmole.co.uk/football/leeds-united/transfer-talk/news/leeds-prepare-move-for-man-utd-liverpool-linked-youngster_611927.html"
     },
     "out": {
-      "player": "Dan James",
-      "story": "Stuttgart linked, but Leeds want to keep him this season.",
-      "source": "TEAMtalk",
-      "date": "2026-12-22",
-      "url": "https://www.teamtalk.com/leeds-united/leeds-united-make-final-decision-on-dan-james-future-as-shock-bundesliga-interest-emerges"
+      "player": "Jaka Bijol",
+      "story": "Man Utd linked; Leeds would only sell for a huge bid.",
+      "source": "Sports Mole",
+      "date": null,
+      "url": "https://www.sportsmole.co.uk/football/leeds-united/transfer-talk/news/enormous-bid-leeds-reveal-bijol-stance-amid-man-utd-links_611946.html"
     }
   }
 }
