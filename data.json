@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2026-12-29T07:37Z",
+    "updated": "2026-12-30T07:37Z",
     "matches": [
       {
         "opponent": "Tottenham Hotspur",
@@ -63,32 +63,8 @@
     ]
   },
   "injuries": {
-    "updated": "2026-12-29T07:37Z",
+    "updated": "2026-12-30T07:37Z",
     "players": [
-      {
-        "name": "Gabriel Gudmundsson",
-        "reports": [
-          {
-            "problem": "adductor",
-            "return": "Late call for Hull, 29 Dec",
-            "source": "leedsunited.com",
-            "date": "2026-12-28",
-            "url": "https://www.leedsunited.com/en/news/farke-gives-updates-on-ampadu-okafor-and-gudmundsson-ahead-of-hull-trip"
-          }
-        ]
-      },
-      {
-        "name": "Anton Stach",
-        "reports": [
-          {
-            "problem": "ribs",
-            "return": "Late call for Hull, 29 Dec",
-            "source": "leedsunited.com",
-            "date": "2026-12-28",
-            "url": "https://www.leedsunited.com/en/news/farke-gives-updates-on-ampadu-okafor-and-gudmundsson-ahead-of-hull-trip"
-          }
-        ]
-      },
       {
         "name": "Brenden Aaronson",
         "reports": [
@@ -123,7 +99,7 @@
     ]
   },
   "transfers": {
-    "updated": "2026-12-29T07:37Z",
+    "updated": "2026-12-30T07:37Z",
     "in": {
       "player": "Louis Page",
       "story": "Leeds may move for the 18-year-old Leicester midfielder.",
