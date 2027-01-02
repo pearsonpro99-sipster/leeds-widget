@@ -1,17 +1,8 @@
 {
   "schema": 2,
   "tickets": {
-    "updated": "2027-01-01T07:36Z",
+    "updated": "2027-01-02T07:37Z",
     "matches": [
-      {
-        "opponent": "Tottenham Hotspur",
-        "kickoff": "2027-01-17T16:30Z",
-        "ballot": {
-          "opens": "2027-01-01T10:00Z",
-          "closes": "2027-01-01T23:59Z"
-        },
-        "url": "https://www.leedsunited.com/en/news/ticket-information-for-trip-to-tottenham-hotspur"
-      },
       {
         "opponent": "Coventry City",
         "kickoff": "2027-01-31T14:00Z",
@@ -63,7 +54,7 @@
     ]
   },
   "injuries": {
-    "updated": "2027-01-01T07:36Z",
+    "updated": "2027-01-02T07:37Z",
     "players": [
       {
         "name": "Brenden Aaronson",
@@ -99,13 +90,13 @@
     ]
   },
   "transfers": {
-    "updated": "2027-01-01T07:36Z",
+    "updated": "2027-01-02T07:37Z",
     "in": {
-      "player": "Camilo Duran",
-      "story": "Celtic forward linked; Man Utd and Spurs also watching.",
-      "source": "Sports Mole",
-      "date": null,
-      "url": "https://www.sportsmole.co.uk/football/celtic/transfer-talk/news/man-utd-tottenham-monitoring-leeds-linked-attacker-ahead-of-january-window_612080.html"
+      "player": "Jack Moylan",
+      "story": "Linked, but Cardiff would want a big fee for the winger.",
+      "source": "TEAMtalk",
+      "date": "2027-01-01",
+      "url": "https://www.teamtalk.com/leeds-united/tempting-price-jack-moylan-transfer-cardiff-city-manager-speaks-out"
     },
     "out": {
       "player": "Jaka Bijol",
